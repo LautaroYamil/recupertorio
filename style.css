@@ -1,0 +1,81 @@
+/* ESTILOS GENERALES  */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+.container {
+  display: grid;
+  min-height: 100vh;
+}
+
+/* COLORES */
+.header { grid-area: header; background: #1a1a2e; color: #fff; }
+.menu   { grid-area: menu;   background: #e63946; color: #fff; }
+.hero   { grid-area: hero;   background: #457b9d; color: #fff; }
+.main   { grid-area: main;   background: #1d3557; color: #fff; }
+.banner { grid-area: banner; background: #f1c40f; color: #000; }
+.extra  { grid-area: extra;  background: #2a9d8f; color: #fff; }
+.image  { grid-area: image;  background: #a8dadc; color: #000; }
+
+/* MOBILE (default) */
+.container {
+  grid-template-areas:
+    "header"
+    "menu"
+    "hero"
+    "main"
+    "banner"
+    "extra"
+    "image";
+  grid-template-columns: 1fr;
+  grid-template-rows: auto auto 2fr 2fr 1fr 1fr 1fr;
+}
+
+/* TABLET */
+@media (min-width: 600px) and (max-width: 991px) {
+  .container {
+    grid-template-areas:
+      "header header header"
+      "hero   hero   hero"
+      "menu   main   main"
+      "menu   banner banner"
+      "menu   extra  image";
+    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-rows: auto 2fr 2fr 1fr 1fr;
+  }
+}
+
+/* DESKTOP */
+@media (min-width: 992px) {
+  .container {
+    grid-template-areas:
+      "header menu  menu"
+      "hero   hero  hero"
+      "main   .     image"
+      "main   .     extra"
+      "banner banner banner";
+
+ 
+    grid-template-columns: 2fr 0.7fr 1fr;
+    grid-template-rows: auto 3fr 2fr 2fr 1fr;
+  }
+
+  .header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
+
+/* ESTILOS DE LOS BLOQUES */
+.container > * {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  font-weight: bold;
+  text-align: center;
+}
